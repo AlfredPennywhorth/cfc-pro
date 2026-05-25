@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CFC Pro | Seu App de Treinamento</title>
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#093475">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon.png"> <!-- O usuário precisará gerar este ícone depois -->
+
+    <!-- Fontes e Estilos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Navbar Mobile -->
+    <nav class="top-nav">
+        <div class="nav-brand">
+            <i data-lucide="calculator"></i>
+            <span>CFC Pro</span>
+        </div>
+        <div class="nav-actions">
+            <button class="icon-btn" id="btn-theme"><i data-lucide="moon"></i></button>
+        </div>
+    </nav>
+
+    <!-- Área de Conteúdo Dinâmico -->
+    <main id="app-content">
+        <!-- O conteúdo das páginas será injetado aqui pelo app.js -->
+    </main>
+
+    <!-- Barra de Navegação Inferior (Estilo App Nativo) -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-target="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Início</span>
+        </a>
+        <a href="#" class="nav-item" data-target="study">
+            <i data-lucide="book-open"></i>
+            <span>Estudar</span>
+        </a>
+        <a href="#" class="nav-item" data-target="quiz">
+            <i data-lucide="check-square"></i>
+            <span>Simulados</span>
+        </a>
+    </nav>
+
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <!-- Firestore -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+    <!-- Configuração do Firebase -->
+    <script src="firebase-config.js"></script>
+
+    <!-- App Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

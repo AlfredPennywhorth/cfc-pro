@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFC Pro | Painel Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body style="padding-top: 20px;">
+    <main>
+        <h2 class="page-title">Painel de Sincronização</h2>
+        <div class="hero-card" style="background:var(--surface); color:var(--text-main); border:1px solid var(--nav-border); box-shadow:none;">
+            <h3 style="margin-bottom:16px;">Banco de Dados: Firebase</h3>
+            <p style="margin-bottom:16px; color:var(--text-muted)">
+                Este painel lê as questões e materiais que estão no seu arquivo local <code>data.js</code> e os envia para a nuvem.
+            </p>
+            
+            <div id="status-box" style="padding:16px; background:var(--secondary); border-radius:12px; margin-bottom:24px; font-weight:600;">
+                Aguardando...
+            </div>
+
+            <button class="btn-primary" onclick="syncData()" id="btn-sync" style="margin-bottom: 16px;">
+                <i data-lucide="upload-cloud"></i> Enviar Tudo para a Nuvem
+            </button>
+            
+            <button class="btn-primary" onclick="window.location.href='index.html'" style="background: var(--secondary); color: var(--text-main);">
+                <i data-lucide="arrow-left"></i> Voltar ao App
+            </button>
+        </div>
+    </main>
+
+    <!-- Firebase Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <!-- Carrega os dados locais para sincronizar -->
+    <script src="data.js"></script>
+    
+    <script>
+        lucide.createIcons();
+        const statusBox = document.getElementById('status-box');
+
+        async function syncData() {
+            try {
+                const btn = document.getElementById('btn-sync');
+                btn.disabled = true;
+                btn.innerHTML = "Enviando... Aguarde";
+                
+                statusBox.innerHTML = "Limpando banco de dados anterior...";
+                
+                // Nós usaremos IDs fixos para que você não duplique ao clicar várias vezes
+                // Salvando Study Materials
+                statusBox.innerHTML = `Sincronizando ${appData.studyMaterials.length} resumos...`;
+                for (let mat of appData.studyMaterials) {
+                    await db.collection('study_materials').doc(mat.id).set(mat);
+                }
+
+                // Salvando Questions
+                statusBox.innerHTML = `Sincronizando ${appData.questions.length} questões...`;
+                for (let q of appData.questions) {
+                    await db.collection('questions').doc(q.id).set(q);
+                }
+
+                statusBox.style.background = "var(--success-bg)";
+                statusBox.style.color = "var(--success)";
+                statusBox.innerHTML = "✅ Sincronização Concluída com Sucesso! Os dados já estão na nuvem.";
+                
+                btn.innerHTML = "Finalizado";
+            } catch (error) {
+                console.error(error);
+                statusBox.style.background = "var(--danger-bg)";
+                statusBox.style.color = "var(--danger)";
+                statusBox.innerHTML = "❌ Erro ao sincronizar: " + error.message;
+                btn.disabled = false;
+                btn.innerHTML = "Tentar Novamente";
+            }
+        }
+    </script>
+</body>
+</html>
