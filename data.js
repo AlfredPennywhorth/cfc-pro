@@ -465,6 +465,381 @@ const appData = {
       ],
       "correctAnswerIndex": 0,
       "explanation": "A alternativa A está correta. Primeiro, determinamos o Capital de Terceiros da entidade: Passivo Circulante (R$ 200.000) + Passivo Não Circulante (R$ 300.000) = R$ 500.000. O Ativo Circulante corresponde a 60% desse valor, ou seja, R$ 300.000. A Liquidez Seca é calculada pela fórmula (Ativo Circulante - Estoques) / Passivo Circulante. Assim: 1,20 = (300.000 - Estoques) / 200.000, o que resulta em 240.000 = 300.000 - Estoques. Logo, o Estoque é de R$ 60.000. O Prazo Médio de Renovação dos Estoques (PMRE) é calculado por (Estoque / CMV) * 360 = (60.000 / 6.000.000) * 360 = 0,01 * 360 = 3,6 dias."
-    }
+    },
+    {
+    "id": "q_geral_01",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "Uma sociedade empresária apresenta saldo de R$ 80.000 na conta “Despesas antecipadas”. Nas Demonstrações contábeis, essa conta é apresentada como",
+    "options": [
+      "A) ativo, no balanço patrimonial.",
+      "B) passivo, no balanço patrimonial.",
+      "C) outras despesas, na demonstração do resultado do exercício.",
+      "D) despesas operacionais, na demonstração do resultado do exercício."
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. A conta 'Despesas Antecipadas' (como prêmios de seguros a apropriar ou aluguéis pagos antecipadamente) representa pagamentos já realizados cujo benefício ou serviço será usufruído pela entidade em períodos futuros. Pelo Princípio da Competência, trata-se de um direito (ativo), e não de uma despesa imediata. O valor só será transferido para o resultado (como despesa) à medida que o tempo passar ou o serviço for efetivamente prestado."
+  },
+  {
+    "id": "q_geral_02",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "Considere os seguintes elementos das demonstrações contábeis: I. Ativo. II. Despesa. III. Receita. IV. Passivo. V. Patrimônio Líquido. Desses elementos os que apresentam natureza devedora são:",
+    "options": [
+      "A) I e II, apenas.",
+      "B) I e III, apenas.",
+      "C) II e IV, apenas.",
+      "D) I, III e V, apenas."
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. Na mecânica das partidas dobradas, as contas possuem naturezas específicas que definem como seus saldos aumentam ou diminuem. As contas de Ativo (Bens e Direitos) e as contas de Despesa possuem natureza devedora, ou seja, aumentam a débito e diminuem a crédito. Por outro lado, as contas de Passivo (Obrigações), Patrimônio Líquido e Receita possuem natureza credora (aumentam a crédito e diminuem a débito)."
+  },
+  {
+    "id": "q_geral_03",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "De acordo com a NBC TG 02 (R3) – EFEITOS DAS MUDANÇAS NAS TAXAS DE CÂMBIO E CONVERSÃO DE DEMONSTRAÇÕES CONTÁBEIS, os elementos do balanço patrimonial podem ser classificados como monetários e não monetários. Assinale a opção que indica um ativo classificado como ativo não monetário em uma papelaria.",
+    "options": [
+      "A) Estoques.",
+      "B) Contas a receber.",
+      "C) Aplicações financeiras.",
+      "D) Adiantamento de clientes."
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. A característica essencial do item não monetário é a ausência do direito a receber (ou da obrigação de entregar) um número fixo ou determinável de unidades de moeda. Estoques são exemplos clássicos de ativos não monetários, pois o seu valor financeiro não é fixo; depende do preço de mercado ou de venda. Já as contas a receber, adiantamentos em dinheiro e aplicações financeiras representam direitos de receber unidades de moeda pré-fixadas, sendo, portanto, ativos monetários."
+  },
+  {
+    "id": "q_geral_04",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "Conforme a Lei no 6.404/76, no Balanço Patrimonial, as contas do ativo são apresentadas de acordo com a ordem decrescente de grau de",
+    "options": [
+      "A) liquidez.",
+      "B) relevância.",
+      "C) objetividade.",
+      "D) valor monetário."
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. O art. 178 da Lei nº 6.404/76 estabelece explicitamente que, no Ativo, as contas devem ser dispostas em ordem decrescente de grau de liquidez dos elementos nelas registrados. A liquidez é a velocidade ou facilidade com que um bem ou direito pode ser convertido em dinheiro. É por isso que o Caixa e os Bancos encabeçam o Ativo Circulante, enquanto itens de conversão lenta ou nula (como Imobilizado e Intangível) ficam no final do Ativo Não Circulante."
+  },
+  {
+    "id": "q_geral_05",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "Uma sociedade empresária apresenta a seus usuários externos as informações sobre a base de preparação das demonstrações financeiras e das práticas contábeis específicas selecionadas e aplicadas para negócios e eventos significativos. Conforme a Lei nº 6.404/76, essa informação deve ser incluída",
+    "options": [
+      "A) nas Notas Explicativas.",
+      "B) no Relatório do Auditor.",
+      "C) no Relatório da Administração.",
+      "D) na Carta de Responsabilidade da Administração."
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. De acordo com o parágrafo 4º do artigo 176 da Lei das Sociedades por Ações (Lei nº 6.404/76) e a NBC TG 26, as demonstrações financeiras devem ser complementadas por Notas Explicativas. Uma das finalidades principais das notas explicativas é apresentar evidências sobre a base de preparação das demonstrações contábeis e sobre as políticas contábeis específicas selecionadas, assegurando maior transparência e compreensão aos usuários da informação."
+  },
+    {
+    "id": "q_geral_06",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "Conforme a NBC TG 04 (R4) – ATIVO INTANGÍVEL, não são exemplos de gastos a serem reconhecidos como despesa aqueles incorridos com",
+    "options": [
+      "A) atividades pré-operacionais destinadas a constituir a empresa.",
+      "B) treinamento do pessoal próprio.",
+      "C) publicidade e atividades promocionais.",
+      "D) o desenvolvimento de ativos intangíveis gerados internamente."
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "A alternativa D está correta. De acordo com a NBC TG 04, os gastos com atividades de pesquisa, bem como os gastos pré-operacionais, com treinamento e publicidade devem ser reconhecidos como despesa no momento em que são incorridos. Por outro lado, os gastos com o desenvolvimento de ativos intangíveis gerados internamente podem ser capitalizados (reconhecidos como ativo) se a entidade puder demonstrar a viabilidade técnica e financeira, a intenção de concluir e usar ou vender o ativo, entre outros critérios exigidos pela norma."
+  },
+  {
+    "id": "q_geral_07",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "A Sociedade A possui 65% de ações com direito a voto sobre a Sociedade B, cujo Patrimônio Líquido equivale a R$ 2.000.000. Com essa participação a Sociedade A exerce o controle da sociedade B. Durante o exercício de 2023, a Sociedade “B” apresentou um lucro de R$ 200.000. Diante dos dados apresentados, e de acordo com a NBC TG 18 (R3) – INVESTIMENTO EM COLIGADA, em Controlada e em Empreendimento Controlado em Conjunto, a Sociedade A efetuará, em suas demonstrações contábeis individuais, um registro de",
+    "options": [
+      "A) débito em Caixa e crédito em Investimentos na Sociedade B no valor de R$ 130.000.",
+      "B) débito em Investimentos na Sociedade B e crédito em Receita de equivalência patrimonial no valor de R$ 200.000.",
+      "C) débito em Receita de equivalência patrimonial e crédito em Investimentos na Sociedade B no valor de R$ 200.000.",
+      "D) débito em Investimentos na Sociedade B e crédito em Receita de equivalência patrimonial no valor de R$ 130.000."
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "A alternativa D está correta. Pelo método da equivalência patrimonial, a participação do investidor no lucro da investida deve ser reconhecida no resultado do investidor de forma proporcional. Como a Sociedade A possui 65% de participação, ela reconhecerá 65% do lucro de R$ 200.000,00 apurado pela controlada, o que equivale a R$ 130.000,00. O lançamento reflete o aumento no valor do investimento (débito em Investimentos na Sociedade B) em contrapartida a uma receita reconhecida no período (crédito em Receita de equivalência patrimonial)."
+  },
+  {
+    "id": "q_geral_08",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "Em 01/07/2021, uma loja de roupas adquiriu uma máquina de costura por R$ 840. Na data, estimou que iria usar a máquina durante 4 anos e vendê-la pelo equivalente à vista de R$ 200 após esse período. Em 01/01/2023, a loja constatou que poderia utilizar a máquina por mais 3 anos, a partir dessa data, mas seu valor residual seria zero. Assinale a opção que indica o valor contábil da máquina de costura em 31/12/2023, conforme a NBC TG 27 – Ativo Imobilizado.",
+    "options": [
+      "A) R$ 400.",
+      "B) R$ 440.",
+      "C) R$ 320.",
+      "D) R$ 210."
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. Passo 1) Depreciação até a mudança de estimativa: de 01/07/2021 a 01/01/2023 (1,5 anos), a máquina deprecia com base no valor depreciável inicial (Custo 840 - Residual 200 = R$ 640). A depreciação anual era 640 / 4 = R$ 160. Em 1,5 anos, acumulou R$ 240. O Valor Contábil em 01/01/2023 ficou em R$ 600 (840 - 240). Passo 2) Nova depreciação a partir da mudança: o novo valor residual é R$ 0 e a nova vida útil restante é de 3 anos. O novo valor depreciável passa a ser R$ 600 - 0 = R$ 600. A nova cota anual de depreciação será R$ 600 / 3 anos = R$ 200 por ano. Passo 3) Valor Contábil em 31/12/2023: Exatamente 1 ano se passou com a nova estimativa. Retira-se a cota anual do saldo (600 - 200 = R$ 400)."
+  },
+  {
+    "id": "q_geral_09",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "Em 01/01/2022, uma fábrica de cosméticos adquiriu, por R$ 180.000, um terreno para a construção de um estacionamento para seus empregados. Em 31/12/2022, a fábrica realizou o teste de recuperabilidade desse terreno e constatou que seu valor em uso era de R$ 170.000, enquanto o seu valor justo era de R$ 190.000. Para vender o terreno, a fábrica deveria incorrer em despesas legais de alienação no valor de R$ 15.000. Assinale o valor do terreno no balanço patrimonial da fábrica após o teste de recuperabilidade, conforme a NBC TG 01 – REDUÇÃO AO VALOR RECUPERÁVEL DE ATIVOS.",
+    "options": [
+      "A) R$ 170.000.",
+      "B) R$ 175.000.",
+      "C) R$ 180.000.",
+      "D) R$ 190.000."
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "A alternativa B está correta. A NBC TG 01 (R4) estabelece que o Valor Recuperável é o maior montante entre o valor justo líquido de despesas de venda e o seu valor em uso. O valor justo líquido das despesas de venda é de R$ 175.000 (R$ 190.000 - R$ 15.000). O valor em uso é R$ 170.000. Como o maior entre os dois é R$ 175.000, este será o Valor Recuperável. Como o valor contábil do terreno era de R$ 180.000 (lembrando que terrenos não sofrem depreciação), a entidade precisará reconhecer uma perda por desvalorização (impairment) de R$ 5.000, e o terreno passará a ser apresentado no Balanço Patrimonial pelo seu novo limite recuperável de R$ 175.000."
+  },
+  {
+    "id": "q_geral_10",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "Em dezembro de 2023, uma empresa de consultoria comprou, à vista, aparelhos de ar condicionado, para o seu escritório, por R$ 6.000. Na data, pagou o frete no valor de R$ 200 e a instalação no valor de R$ 2.000. Os caixas consumidos, reconhecidos na Demonstração dos Fluxos de Caixa da empresa, elaborada pelo método direto, pelas atividades operacional e de investimento, de acordo com a NBCTG 03 (R3) – DEMONSTRAÇÕES DOS FLUXOS DE CAIXA, ATIVIDADES DE INVESTIMENTOS, são, respectivamente:",
+    "options": [
+      "A) zero e R$ 8.200.",
+      "B) R$ 200 e R$ 8.000.",
+      "C) R$ 2.000 e R$ 6.200.",
+      "D) R$ 2.200 e R$ 6.000."
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. A NBC TG 27 estipula que todos os gastos diretamente atribuíveis necessários para colocar um ativo imobilizado em condições de funcionamento (neste caso, o frete de R$ 200 e a instalação de R$ 2.000) devem ser ativados e somados ao custo de aquisição do ativo (R$ 6.000). Sendo assim, o total imobilizado foi de R$ 8.200. Pela NBC TG 03 (DFC), os pagamentos em caixa para aquisição de ativo imobilizado são classificados inteiramente como fluxos de saída das 'Atividades de Investimento'. Não houve consumo na 'Atividade Operacional'."
+  },
+    {
+    "id": "q_geral_11",
+    "year": 2024,
+    "exam": "2",
+    "topic": "Contabilidade Geral",
+    "text": "Um investidor está analisando as demonstrações contábeis de uma sociedade empresária. O investidor tem disponível, para a sua análise, as demonstrações referentes a 31/12/2023, mas não as dos exercícios anteriores. Nesse caso, o investidor não poderá verificar a seguinte característica qualitativa:",
+    "options": [
+      "A) relevância.",
+      "B) tempestividade.",
+      "C) comparabilidade.",
+      "D) compreensibilidade."
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "A alternativa C está correta. De acordo com a Estrutura Conceitual da Contabilidade (NBC TG Estrutura Conceitual), a comparabilidade é a característica qualitativa que permite aos usuários identificar e compreender similaridades e diferenças entre os itens. Ao contrário de outras características, a comparabilidade exige, no mínimo, dois itens ou períodos. Sem as demonstrações dos exercícios anteriores, o investidor não tem como comparar a evolução financeira e de desempenho da entidade ao longo do tempo."
+  },
+  {
+    "id": "q_geral_12",
+    "year": 2024,
+    "exam": "2",
+    "topic": "Contabilidade Geral",
+    "text": "Leia o fragmento a seguir: 'Passivo é a obrigação _____ da entidade de transferir um recurso econômico como resultado de eventos _____.' Assinale a opção cujos itens completam corretamente as lacunas do fragmento acima.",
+    "options": [
+      "A) futura / presente",
+      "B) futura / passados",
+      "C) presente / futuros",
+      "D) presente / passados"
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "A alternativa D está correta. De acordo com a NBC TG Estrutura Conceitual para Relatório Financeiro, Passivo é definido exatamente como uma 'obrigação presente da entidade de transferir um recurso econômico como resultado de eventos passados'. Ou seja, a obrigação já existe na data do balanço (presente) e foi gerada por um fato contábil que já ocorreu (passado)."
+  },
+  {
+    "id": "q_geral_13",
+    "year": 2024,
+    "exam": "2",
+    "topic": "Contabilidade Geral",
+    "text": "Em janeiro de 2024, a despesa relacionada a salários de uma sociedade empresária era de R$ 500.000. Desse valor, R$ 120.000 representava imposto de renda retido na fonte. Assinale a opção que indica o lançamento contábil realizado em 31/01/2024 para reconhecer os efeitos decorrentes do fato, considerando que os salários da entidade são pagos no 5º dia útil do mês seguinte ao do fato gerador.",
+    "options": [
+      "A) D - Despesa de salários R$ 380.000 / D - Despesa de IR R$ 120.000 / C - salários a pagar R$ 500.000",
+      "B) D - Despesa de salários R$ 380.000 / D - Despesa de IR R$ 120.000 / C - IR na fonte a recolher R$ 120.000 / C - salários a pagar R$ 380.000",
+      "C) D - Despesa de salários R$ 500.000 / C - IR na fonte a recolher R$ 120.000 / C - salários a pagar R$ 380.000",
+      "D) D - Despesa de salários R$ 500.000 / C - salários a pagar R$ 500.000"
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "A alternativa C está correta. Pelo princípio da competência, o custo total incorrido pela empresa com os funcionários (despesa) é o valor bruto de R$ 500.000,00, devendo ser debitado em sua totalidade no resultado. O Imposto de Renda Retido na Fonte (IRRF) é uma obrigação do funcionário, que a empresa apenas retém para repassar ao Fisco; portanto, não é uma 'Despesa de IR' da empresa, e sim uma obrigação a recolher (crédito de R$ 120.000 no passivo). O saldo remanescente, que será efetivamente pago aos funcionários no mês seguinte, figura como 'Salários a Pagar' (crédito de R$ 380.000 no passivo)."
+  },
+  {
+    "id": "q_geral_14",
+    "year": 2024,
+    "exam": "2",
+    "topic": "Contabilidade Geral",
+    "text": "Assinale a opção que indica uma conta do passivo de uma entidade que não deve ser classificada como passivo circulante de acordo com a NBC TG 26 (R5) – APRESENTAÇÃO DAS DEMONSTRAÇÕES CONTÁBEIS.",
+    "options": [
+      "A) Imposto de renda diferido.",
+      "B) Empréstimo contraído de diretor.",
+      "C) Receita recebida antecipadamente.",
+      "D) Adiantamento recebido de sociedade controlada."
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. De acordo com o item 56 da NBC TG 26 (R5), quando a entidade apresenta ativos circulantes e não circulantes, e passivos circulantes e não circulantes como grupos de contas separados em seu balanço patrimonial, ela 'não deve classificar ativos ou passivos fiscais diferidos (imposto de renda diferido) como ativos ou passivos circulantes'. Eles devem ser obrigatoriamente classificados no realizável a longo prazo (ativo) ou não circulante (passivo)."
+  },
+  {
+    "id": "q_geral_15",
+    "year": 2024,
+    "exam": "2",
+    "topic": "Contabilidade Geral",
+    "text": "Um hospital localizado no Centro da cidade adquiriu um terreno ao lado de seu prédio para a construção de um estacionamento para ser utilizado, exclusivamente, pelos pacientes, de modo a oferecer melhor atendimento. No Balanço Patrimonial do hospital, o terreno deve ser classificado como",
+    "options": [
+      "A) Ativo Imobilizado.",
+      "B) Ativo Realizável a Longo Prazo.",
+      "C) Propriedade para investimento.",
+      "D) Ativo não circulante mantido para a venda."
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. Segundo a NBC TG 27 (R4) - Ativo Imobilizado, este grupo compreende os bens tangíveis mantidos para uso na produção ou no fornecimento de serviços, aluguel ou fins administrativos, com expectativa de uso por mais de um período. Como o terreno será destinado a um estacionamento para pacientes, ele fará parte direta da atividade operacional e da infraestrutura de atendimento do hospital, devendo ser registrado no Ativo Imobilizado. Não é Propriedade para Investimento pois não tem como fim gerar aluguéis ou valorização de capital de forma independente das operações diárias da entidade."
+  },
+    {
+    "id": "q_geral_16",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "As demonstrações contábeis são normalmente elaboradas com base na suposição de que a entidade que reporta está em continuidade operacional. Desse modo, presume-se que a entidade não tem a intenção e nem a necessidade de",
+    "options": [
+      "A) tornar-se internacional.",
+      "B) modificar a sua atividade-fim.",
+      "C) entrar em liquidação ou deixar de negociar.",
+      "D) expandir os seus negócios para outras localidades."
+    ],
+    "correctAnswerIndex": 2,
+    "explanation": "A alternativa C está correta. A continuidade operacional é um dos pressupostos básicos da contabilidade previstos na NBC TG Estrutura Conceitual. Segundo esse princípio, as demonstrações financeiras são preparadas partindo da premissa de que a entidade continuará operando no futuro previsível, sem a intenção ou a necessidade de entrar em liquidação, encerrar materialmente suas operações ou deixar de negociar."
+  },
+  {
+    "id": "q_geral_17",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "Conforme a NBC TG – ESTRUTURA CONCEITUAL, uma Receita reflete aumento nos ativos, ou redução nos passivos, que resultam em aumentos no patrimônio líquido, exceto aqueles referentes a contribuições de detentores de direitos sobre o patrimônio. Avalie se são reconhecidos como Receita, nesse contexto, os seguintes itens:\nI. Ganho de aplicação financeira.\nII. Transferência de estoques a clientes.\nIII. Ganho na venda de imobilizado.\nIV. Entrada de recursos pela emissão/venda de debêntures.\nV. Entrada de recursos pela integralização do capital social.\nVI. Ganho na venda de ações em tesouraria.\nSão considerados receitas os itens",
+    "options": [
+      "A) IV, V e VI.",
+      "B) II, III e VI.",
+      "C) I, III e IV.",
+      "D) I, II e III."
+    ],
+    "correctAnswerIndex": 3,
+    "explanation": "A alternativa D está correta. Os itens I, II e III representam receitas (ganho de aplicação financeira é receita financeira; venda de estoques é receita operacional; e ganho na venda de imobilizado é outras receitas). Por outro lado, a emissão de debêntures (IV) representa a assunção de um passivo. A integralização de capital (V) e a venda de ações em tesouraria (VI) são transações de capital diretamente com os sócios, que aumentam o Patrimônio Líquido, mas não transitam pelo resultado e, portanto, não são consideradas receitas."
+  },
+  {
+    "id": "q_geral_18",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "O conceito de Capital é adotado pela maioria das entidades na elaboração das Demonstrações Contábeis. A seleção do conceito apropriado de Capital pela entidade deve ser baseada nas necessidades dos seus usuários, principalmente, os preocupados com a manutenção de capital nominal investido ou com o poder de compra do capital investido. A manutenção do Capital em que o lucro é auferido somente se o montante dos ativos líquidos no final do período exceder o montante dos ativos líquidos no início do período, após excluir quaisquer distribuições para, e contribuições de, sócios durante o período, é a Manutenção do",
+    "options": [
+      "A) Capital Físico.",
+      "B) Capital Financeiro.",
+      "C) Capital Social.",
+      "D) Capital Integralizado."
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "A alternativa B está correta. De acordo com a NBC TG Estrutura Conceitual, no conceito de manutenção do capital financeiro, o lucro só é auferido quando o montante financeiro (em dinheiro ou poder aquisitivo) dos ativos líquidos no final do período é maior do que no início, excluídas as transações com os sócios. Já a manutenção do capital físico se baseia na capacidade produtiva da entidade (ex: unidades de produção diária)."
+  },
+  {
+    "id": "q_geral_19",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "No ano de 2023, a Sociedade Empresária XXX foi autuada por um órgão fiscal que alegava o não recolhimento de determinado imposto no valor de R$ 7.000.000. Com base na análise de seu departamento jurídico, a Sociedade Empresária constituiu uma provisão no valor de R$ 5.000.000 nas demonstrações de 2023 e impetrou recurso administrativo. Em 15/03/2024, o recurso foi julgado e o órgão fiscal determinou que a empresa recolhesse a quantia de R$ 6.000.000. A empresa optou por não recorrer. A elaboração das demonstrações contábeis foi finalizada em 28/02/2024 e a emissão autorizada em 25/03/2024. Instado a decidir se a Sociedade Empresária XXX deve ajustar as Demonstrações Contábeis de 2023 e por qual valor, você declara que a entidade",
+    "options": [
+      "A) deve ajustar as Demonstrações Contábeis de 2023, reduzindo o lucro do período e aumentando o passivo em R$ 1.000.000.",
+      "B) deve ajustar as Demonstrações Contábeis de 2023, reduzindo o lucro do período e aumentando o passivo em R$ 2.000.000.",
+      "C) não deve ajustar as Demonstrações Contábeis de 2023, sendo a determinação do órgão fiscal ocorrida depois de 31/12/2023.",
+      "D) não deve ajustar as Demonstrações Contábeis de 2023, sendo a determinação do órgão fiscal ocorrida depois da data de finalização das Demonstrações Contábeis."
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. O CPC 24 (Eventos Subsequentes) define que os eventos ocorridos entre a data do balanço e a data de autorização da emissão das demonstrações que confirmam condições que já existiam (o litígio fiscal) exigem ajuste. A decisão ocorreu em 15/03/2024, antes da autorização (25/03/2024). Como a provisão era de R$ 5.000.000 e a condenação definitiva foi de R$ 6.000.000, o ajuste necessário é a diferença (R$ 1.000.000), que aumenta o passivo e reduz o lucro como despesa do período."
+  },
+  {
+    "id": "q_geral_20",
+    "year": 2024,
+    "exam": "1",
+    "topic": "Contabilidade Geral",
+    "text": "Em abril de 2024, uma empresa de consultoria adquiriu 10 cadeiras para seus funcionários por R$ 400 cada. Metade do valor foi pago à vista e o restante tem pagamento previsto para junho do mesmo ano. No momento da compra, observam-se as seguintes modificações nos saldos de seus elementos patrimoniais:",
+    "options": [
+      "A) aumento de R$ 2.000 no ativo e no passivo.",
+      "B) aumento de R$ 4.000 no ativo e no passivo.",
+      "C) aumento de R$ 4.000 no ativo e no patrimônio líquido.",
+      "D) diminuição de R$ 2.000 no ativo, aumento de R$ 2.000 no passivo e diminuição de R$ 4.000 no patrimônio líquido."
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. A aquisição das 10 cadeiras gera um ingresso de R$ 4.000,00 no Ativo (conta Móveis e Utensílios/Imobilizado). No entanto, o pagamento de metade à vista gera uma saída de R$ 2.000,00 da conta Caixa/Bancos (reduzindo o ativo). O impacto líquido no Ativo é um aumento de R$ 2.000,00 (4.000 entra - 2.000 sai). A metade parcelada gera uma obrigação a pagar (Passivo), aumentando as exigibilidades da empresa em R$ 2.000,00. O Patrimônio Líquido não sofre alteração inicial neste fato permutativo."
+  },
+    {
+    "id": "q_geral_21",
+    "year": 2023,
+    "exam": "2",
+    "topic": "Contabilidade Geral",
+    "text": "No dia 1º de junho de 2023, determinada empresa adquiriu um veículo (imobilizado não qualificável) para fins administrativos. O preço de tabela do veículo (para pagamento à vista) era R$ 100.000,00 e ele foi adquirido na seguinte condição de pagamento oferecida pela própria concessionária: entrada de R$ 60.000,00, em dinheiro, e o restante financiado em seis prestações mensais, iguais e consecutivas, de R$ 7.751,54 cada (com juros embutidos), devendo a primeira prestação ser quitada três meses após o pagamento da entrada. Considerando as Normas Brasileiras de Contabilidade NBC TG 27 (R4) – Ativo imobilizado e NBC TG 12 – Ajuste a valor presente, assinale a alternativa que evidencia corretamente apenas os lançamentos para o reconhecimento inicial da transação de compra do veículo (desconsidere tributos).",
+    "options": [
+      "A) DÉBITO Veículos (Imobilizado) R$ 100.000,00 | DÉBITO Encargos Financeiros a Transcorrer (Passivo Circulante) R$ 6.509,24 | CRÉDITO Caixa e Equivalentes de Caixa R$ 60.000,00 | CRÉDITO Financiamentos a Pagar (Passivo Circulante) R$ 46.509,24",
+      "B) DÉBITO Veículos (Imobilizado) R$ 106.509,24 | CRÉDITO Caixa e Equivalentes de Caixa R$ 60.000,00 | CRÉDITO Financiamentos a Pagar (Passivo Circulante) R$ 46.509,24",
+      "C) DÉBITO Veículos (Imobilizado) R$ 100.000,00 | DÉBITO Encargos Financeiros a Transcorrer (Resultado) R$ 6.509,24 | CRÉDITO Caixa e Equivalentes de Caixa R$ 60.000,00 | CRÉDITO Financiamentos a Pagar (Passivo não Circulante) R$ 46.509,24",
+      "D) DÉBITO Veículos (Imobilizado) R$ 106.509,24 | CRÉDITO Encargos Financeiros a Transcorrer (Passivo Circulante) R$ 6.509,24 | CRÉDITO Caixa e Equivalentes de Caixa R$ 60.000,00 | CRÉDITO Financiamentos a Pagar R$ 40.000,00"
+    ],
+    "correctAnswerIndex": 0,
+    "explanation": "A alternativa A está correta. Segundo a NBC TG 12 e NBC TG 27, os ativos devem ser inicialmente reconhecidos pelo seu valor à vista (R$ 100.000,00). A diferença entre o total dos pagamentos a prazo e o preço à vista constitui juros embutidos (R$ 60.000 entrada + [6 x R$ 7.751,54] = R$ 106.509,24 pago no total). Portanto, os juros são de R$ 6.509,24. No reconhecimento inicial, esses juros não vão direto para o resultado, mas ficam numa conta redutora de passivo (Encargos Financeiros a Transcorrer), a débito. O crédito em financiamentos é o total das parcelas (R$ 46.509,24)."
+  },
+  {
+    "id": "q_geral_22",
+    "year": 2023,
+    "exam": "2",
+    "topic": "Contabilidade Geral",
+    "text": "Uma empresa (locatário) alugou um galpão para fins de continuidade de suas atividades de produção e, no ato da assinatura do contrato, ficou estabelecido que o aluguel teria vigência de doze meses. O pagamento desse aluguel deveria ser realizado mensalmente (R$ 4.000,00/mês), mas a empresa optou por quitá-lo integralmente no ato da assinatura do contrato, pagando ao proprietário o valor de R$ 48.000,00 (em dinheiro) pela antecipação total dos aluguéis. Considerando as informações apresentadas, assinale os lançamentos contábeis corretos para o reconhecimento inicial do contrato.",
+    "options": [
+      "A) DÉBITO Despesas com Aluguel de Imóveis – Galpão (Resultado) R$ 48.000,00 | CRÉDITO Aluguel Pago Antecipadamente (Ativo Circulante) R$ 48.000,00",
+      "B) DÉBITO Aluguel de Imóvel Pago Antecipadamente – Galpão (Ativo Circulante) R$ 48.000,00 | CRÉDITO Caixa e Equivalentes de Caixa (Ativo Circulante) R$ 48.000,00",
+      "C) DÉBITO Provisão para Aluguel de Imóvel – Galpão (Passivo Circulante) R$ 48.000,00 | CRÉDITO Caixa e Equivalentes de Caixa (Ativo Circulante) R$ 48.000,00",
+      "D) DÉBITO Despesas com Aluguel de Imóveis – Galpão (Resultado) R$ 48.000,00 | CRÉDITO Caixa e Equivalentes de Caixa (Ativo Circulante) R$ 48.000,00"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "A alternativa B está correta. De acordo com o Princípio da Competência, despesas e receitas devem ser reconhecidas nos períodos a que se referem, independentemente do recebimento ou pagamento. Como a empresa pagou 12 meses antecipadamente, ela adquire um direito de uso futuro do imóvel. Logo, debita-se uma conta de Despesas Antecipadas no Ativo Circulante (como 'Aluguel Pago Antecipadamente') e credita-se a conta Caixa, refletindo a saída do dinheiro, sem afetar imediatamente o resultado."
+  },
+  {
+    "id": "q_geral_23",
+    "year": 2023,
+    "exam": "2",
+    "topic": "Contabilidade Geral",
+    "text": "Uma empresa notou que, no ano de 2022, o valor de um de seus ativos imobilizados diminuiu significativamente. A empresa optou por mensurar o valor justo do ativo usando o valor presente dos fluxos de caixa futuros líquidos de despesas de alienação, encontrando o valor justo de R$ 180.000,00. O ativo estava reconhecido pelo valor contábil de R$ 235.000,00. Assinale o correto lançamento que a empresa deveria realizar para que o valor contábil não excedesse o seu valor recuperável (NBC TG 01 - R4), admitindo que não havia razões para acreditar que o valor em uso excedesse o valor justo líquido de alienação.",
+    "options": [
+      "A) DÉBITO Despesas de Depreciação (Resultado) R$ 55.000,00 | CRÉDITO Depreciação Acumulada de Ativo Imobilizado R$ 55.000,00",
+      "B) DÉBITO Perdas por Não Recuperabilidade (Resultado) R$ 55.000,00 | CRÉDITO Perdas Estimadas para Redução ao Valor Recuperável de Ativo Imobilizado (Ativo Não Circulante) R$ 55.000,00",
+      "C) DÉBITO Perdas por Não Recuperabilidade (Resultado) R$ 55.000,00 | CRÉDITO Ajustes de Avaliação Patrimonial de Ativo Imobilizado (PL) R$ 55.000,00",
+      "D) DÉBITO Perdas por Não Recuperabilidade (Resultado) R$ 55.000,00 | CRÉDITO Provisões para Retirada de Ativos Imobilizados (Passivo) R$ 55.000,00"
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "A alternativa B está correta. De acordo com a NBC TG 01 (Redução ao Valor Recuperável / Impairment), quando o valor contábil (R$ 235.000) for superior ao valor recuperável (que é o maior entre valor justo líquido de despesas de alienação e valor em uso, neste caso sendo os R$ 180.000), a entidade deverá reconhecer imediatamente no resultado do exercício uma Perda por Desvalorização (Impairment) no valor da diferença (R$ 55.000). A contrapartida será uma conta retificadora do próprio ativo imobilizado."
+  },
+  {
+    "id": "q_geral_24",
+    "year": 2023,
+    "exam": "2",
+    "topic": "Contabilidade Geral",
+    "text": "Em 01/11/2021, determinada sociedade empresária contratou uma apólice de seguro para a sua frota de veículos, com cobertura para um período de três anos, com início imediato de vigência. O valor do prêmio do seguro foi de R$ 54.000,00. A sociedade empresária pagou metade do valor do prêmio à vista e parcelou o restante em três parcelas consecutivas mensais. Assinale a alternativa que indica os saldos corretos das contas contábeis no encerramento do exercício social, em 31/12/2021.",
+    "options": [
+      "A) Prêmio de seguro a apropriar – Ativo Circulante: R$ 12.000,00 / Despesa com seguros: R$ 2.000,00.",
+      "B) Prêmio de seguro a apropriar – Ativo Circulante: R$ 18.000,00 / Despesa com seguros: R$ 3.000,00.",
+      "C) Prêmio de seguro a apropriar – Ativo Circulante: R$ 36.000,00 / Despesa com seguros: R$ 3.000,00.",
+      "D) Prêmio de seguro a apropriar – Ativo Circulante: R$ 18.000,00 / Despesa com seguros: R$ 36.000,00."
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "A alternativa B está correta. A apólice de R$ 54.000 vigora por 3 anos (36 meses), o que gera uma apropriação de despesa mensal de R$ 1.500 (54.000 / 36). Em 2021, decorreram 2 meses de vigência (novembro e dezembro), resultando em uma despesa total de R$ 3.000 no exercício. O restante (R$ 51.000) continua como direito a apropriar. A classificação no Ativo Circulante diz respeito apenas aos próximos 12 meses após a data do balanço (janeiro a dezembro de 2022). Ou seja, 12 meses x R$ 1.500 = R$ 18.000 figurarão no Ativo Circulante. Os 22 meses remanescentes (R$ 33.000) figurarão no Ativo Não Circulante (Realizável a Longo Prazo)."
+  },
+  {
+    "id": "q_geral_25",
+    "year": 2023,
+    "exam": "2",
+    "topic": "Contabilidade Geral",
+    "text": "Uma sociedade empresária apresentou os seguintes saldos de resultado no Balancete de 31/12/2022: Custo do Serviço Prestado R$ 22.000; Despesas com Água 350; Juros s/ Duplicatas a Pagar 250; Comissão s/ Vendas 1.000; Manutenção 500; Material de Expediente 270; Depreciação 700; Pró-Labore 1.300; Despesas Bancárias 320; Propaganda e Publicidade 800; Energia Elétrica 410; FGTS 290; INSS 900; Salários 3.600; Telefone 280; Vendas Canceladas 500; ISS 1.500; Receita de Serviços 50.000; Receita de Aplicação Financeira 260; Juros Recebidos de Clientes 340. A Demonstração do Resultado do Exercício (DRE) evidenciará Lucro Bruto e Resultado antes dos Tributos sobre o Lucro, respectivamente, de:",
+    "options": [
+      "A) R$ 24.200,00 e R$ 15.600,00.",
+      "B) R$ 26.000,00 e R$ 15.630,00.",
+      "C) R$ 27.800,00 e R$ 18.620,00.",
+      "D) R$ 28.000,00 e R$ 17.630,00."
+    ],
+    "correctAnswerIndex": 1,
+    "explanation": "A alternativa B está correta. A Receita Bruta é de R$ 50.000. Deduzem-se Vendas Canceladas (R$ 500) e o ISS (R$ 1.500), obtendo-se a Receita Líquida de R$ 48.000. Subtraindo o Custo dos Serviços (R$ 22.000), chegamos ao Lucro Bruto de R$ 26.000. Em seguida, as despesas operacionais somam R$ 10.400 (Água 350 + Comissão 1.000 + Manutenção 500 + Mat. Expediente 270 + Depreciação 700 + Pró-Labore 1.300 + Energia 410 + FGTS 290 + INSS 900 + Salários 3.600 + Telefone 280 + Propaganda 800). O Resultado Operacional (antes da parte financeira) é R$ 15.600. Por fim, o Resultado Financeiro líquido é de + R$ 30 (Receitas: 260+340=600 menos Despesas: 250+320=570). Portanto, o Resultado antes dos Tributos (LAIR) é 15.600 + 30 = R$ 15.630."
+  }
   ]
 }
