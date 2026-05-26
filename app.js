@@ -11,6 +11,13 @@ let userData = {
     totalQuestionsAnswered: 0,
     totalCorrectAnswers: 0
 };
+let userProgress = {
+    completedMaterials: [],
+    viewedMaterials: [],
+    lastStudyMaterialId: null,
+    lastTopic: null,
+    answeredQuestions: {}
+};
 
 // --- GERENCIAMENTO DE TEMA (DARK/LIGHT MODE) ---
 const btnTheme = document.getElementById('btn-theme');
@@ -68,6 +75,20 @@ async function initializeAppFromCloud() {
                 userData.lastLogin = todayStr;
                 await userRef.update({ streak: userData.streak, lastLogin: userData.lastLogin });
             }
+        }
+
+        // Carregar Progresso do Usuário
+        const progressRef = window.db.collection('user_progress').doc(MY_USER_ID);
+        const progressSnap = await progressRef.get();
+        if (!progressSnap.exists) {
+            await progressRef.set(userProgress);
+        } else {
+            const data = progressSnap.data();
+            userProgress.completedMaterials = data.completedMaterials || [];
+            userProgress.viewedMaterials = data.viewedMaterials || [];
+            userProgress.lastStudyMaterialId = data.lastStudyMaterialId || null;
+            userProgress.lastTopic = data.lastTopic || null;
+            userProgress.answeredQuestions = data.answeredQuestions || {};
         }
 
         // 2. Carregar Materiais
@@ -132,6 +153,23 @@ function renderDashboard() {
         accuracy = Math.round((userData.totalCorrectAnswers / userData.totalQuestionsAnswered) * 100);
     }
 
+    // Calcula Progresso de Materiais
+    const totalMat = firebaseMaterials.length;
+    const completedMat = userProgress.completedMaterials ? userProgress.completedMaterials.length : 0;
+    
+    // Total Questões Respondidas únicas
+    const answeredQCount = userProgress.answeredQuestions ? Object.keys(userProgress.answeredQuestions).length : 0;
+    const totalQ = firebaseQuestions.length;
+
+    let continueBtnHtml = '';
+    if (userProgress.lastStudyMaterialId) {
+        continueBtnHtml = `
+            <button class="btn-primary" onclick="continueStudy()" style="margin-bottom:12px;">
+                <i data-lucide="play-circle"></i> Continuar: ${userProgress.lastTopic || 'Último Estudo'}
+            </button>
+        `;
+    }
+
     const html = `
         <div class="page active">
             <h2 class="page-title">Bem-vindo de volta!</h2>
@@ -143,6 +181,18 @@ function renderDashboard() {
             </div>
 
             <div class="grid-2">
+                <div class="stat-card">
+                    <div class="icon-bg"><i data-lucide="book-check"></i></div>
+                    <div style="font-weight:700">Materiais</div>
+                    <div style="font-size:1.2rem; color:var(--primary)">${completedMat}/${totalMat}</div>
+                    <div style="font-size:0.7rem; color:var(--text-muted)">Concluídos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-bg"><i data-lucide="check-circle"></i></div>
+                    <div style="font-weight:700">Questões</div>
+                    <div style="font-size:1.2rem; color:var(--primary)">${answeredQCount}/${totalQ}</div>
+                    <div style="font-size:0.7rem; color:var(--text-muted)">Únicas respondidas</div>
+                </div>
                 <div class="stat-card">
                     <div class="icon-bg"><i data-lucide="target"></i></div>
                     <div style="font-weight:700">Acertos (Geral)</div>
@@ -157,18 +207,22 @@ function renderDashboard() {
                 </div>
             </div>
 
-            <h3 style="margin-bottom:16px;">Banco de Dados Nuvem</h3>
-            <div style="font-size:0.9rem; margin-bottom:16px; color:var(--text-muted)">
-                <i data-lucide="database" style="width:16px; height:16px; display:inline-block; vertical-align:middle;"></i>
-                Questões prontas: <strong>${firebaseQuestions.length}</strong>
-            </div>
-
-            <button class="btn-primary" onclick="navigateTo('study')">
-                <i data-lucide="play-circle"></i> Continuar Estudos
+            ${continueBtnHtml}
+            <button class="btn-primary" onclick="navigateTo('study')" style="${continueBtnHtml ? 'background: var(--secondary); color: var(--text-main);' : ''}">
+                <i data-lucide="book-open"></i> Ver Lista de Estudos
             </button>
         </div>
     `;
     contentArea.innerHTML = html;
+}
+
+window.continueStudy = function() {
+    if (!userProgress.lastStudyMaterialId) return;
+    const index = firebaseMaterials.findIndex(m => m.id === userProgress.lastStudyMaterialId);
+    if (index !== -1) {
+        navigateTo('study');
+        renderStudyDetail(index);
+    }
 }
 
 function renderStudyList() {
@@ -178,12 +232,45 @@ function renderStudyList() {
         listHtml = `<p style="color:var(--text-muted)">Nenhum material encontrado no Firebase.</p>`;
     }
 
-    firebaseMaterials.forEach((material, index) => {
+    let sortedMaterials = [...firebaseMaterials].sort((a, b) => {
+        const aCompleted = userProgress.completedMaterials.includes(a.id);
+        const bCompleted = userProgress.completedMaterials.includes(b.id);
+        const aViewed = userProgress.viewedMaterials.includes(a.id);
+        const bViewed = userProgress.viewedMaterials.includes(b.id);
+
+        const getScore = (completed, viewed) => {
+            if (completed) return 3;
+            if (viewed) return 1;
+            return 2; 
+        };
+
+        const scoreA = getScore(aCompleted, aViewed);
+        const scoreB = getScore(bCompleted, bViewed);
+
+        if (scoreA !== scoreB) return scoreA - scoreB;
+        return (a.order || 99) - (b.order || 99);
+    });
+
+    sortedMaterials.forEach((material) => {
+        const originalIndex = firebaseMaterials.findIndex(m => m.id === material.id);
+        
+        const isCompleted = userProgress.completedMaterials.includes(material.id);
+        const isViewed = userProgress.viewedMaterials.includes(material.id);
+        
+        let statusTag = '<span style="font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: var(--border); color: var(--text-muted)">Não iniciado</span>';
+        if (isCompleted) {
+            statusTag = '<span style="font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: var(--success-bg); color: var(--success)">Concluído</span>';
+        } else if (isViewed) {
+            statusTag = '<span style="font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: rgba(9,52,117,0.1); color: var(--primary)">Em andamento</span>';
+        }
+
         listHtml += `
-            <div class="list-card" onclick="renderStudyDetail(${index})">
+            <div class="list-card" onclick="renderStudyDetail(${originalIndex})">
                 <div class="icon-bg" style="margin-bottom:0"><i data-lucide="book-open"></i></div>
                 <div class="list-content">
-                    <div class="list-title">${material.topic}</div>
+                    <div class="list-title" style="display: flex; justify-content: space-between; align-items: center;">
+                        ${material.topic} ${statusTag}
+                    </div>
                     <div class="list-subtitle">${material.title} • ${material.readTimeMinutes || 5} min</div>
                 </div>
                 <i data-lucide="chevron-right" style="color:var(--text-muted)"></i>
@@ -201,8 +288,41 @@ function renderStudyList() {
     contentArea.innerHTML = html;
 }
 
-function renderStudyDetail(index) {
+window.renderStudyDetail = async function(index) {
     const material = firebaseMaterials[index];
+    
+    // Atualiza Progresso de Visualização
+    let progressUpdated = false;
+    if (!userProgress.viewedMaterials.includes(material.id)) {
+        userProgress.viewedMaterials.push(material.id);
+        progressUpdated = true;
+    }
+    if (userProgress.lastStudyMaterialId !== material.id || userProgress.lastTopic !== material.topic) {
+        userProgress.lastStudyMaterialId = material.id;
+        userProgress.lastTopic = material.topic;
+        progressUpdated = true;
+    }
+
+    if (progressUpdated) {
+        try {
+            await window.db.collection('user_progress').doc(MY_USER_ID).update({
+                viewedMaterials: userProgress.viewedMaterials,
+                lastStudyMaterialId: userProgress.lastStudyMaterialId,
+                lastTopic: userProgress.lastTopic
+            });
+        } catch (e) {
+            console.error("Erro ao atualizar progresso de leitura:", e);
+        }
+    }
+
+    const isCompleted = userProgress.completedMaterials.includes(material.id);
+    let completeBtnHtml = '';
+    if (!isCompleted) {
+        completeBtnHtml = `<button class="btn-primary" onclick="markAsStudied('${material.id}')" style="margin-bottom: 12px; background: var(--success);"><i data-lucide="check"></i> Marcar como Estudado</button>`;
+    } else {
+        completeBtnHtml = `<div style="text-align: center; color: var(--success); font-weight: 600; margin-bottom: 16px;"><i data-lucide="check-circle" style="vertical-align: middle;"></i> Você já concluiu este material</div>`;
+    }
+
     const html = `
         <div class="page active">
             <div class="study-header">
@@ -217,12 +337,30 @@ function renderStudyDetail(index) {
                 ${material.content}
             </div>
 
-            <button class="btn-primary" onclick="renderStudyList()">Voltar para Lista</button>
+            ${completeBtnHtml}
+            <button class="btn-primary" onclick="renderStudyList()" style="background: var(--secondary); color: var(--text-main);">Voltar para Lista</button>
         </div>
     `;
     contentArea.innerHTML = html;
     lucide.createIcons();
     window.scrollTo(0,0);
+}
+
+window.markAsStudied = async function(materialId) {
+    if (!userProgress.completedMaterials.includes(materialId)) {
+        userProgress.completedMaterials.push(materialId);
+        try {
+            await window.db.collection('user_progress').doc(MY_USER_ID).update({
+                completedMaterials: userProgress.completedMaterials
+            });
+        } catch (e) {
+            console.error("Erro ao concluir material:", e);
+        }
+        
+        // Re-render para atualizar o botão
+        const index = firebaseMaterials.findIndex(m => m.id === materialId);
+        if (index !== -1) renderStudyDetail(index);
+    }
 }
 
 // Variáveis do Simulado
@@ -236,7 +374,17 @@ function renderQuizSetup() {
             <h2 class="page-title">Simulado Semanal</h2>
             <div class="hero-card" style="background:var(--surface); color:var(--text-main); border:1px solid var(--nav-border); box-shadow:none;">
                 <h3 style="margin-bottom:16px;">Treinamento Rápido</h3>
-                <p style="margin-bottom:24px; color:var(--text-muted)">Serão sorteadas até 10 questões do banco de dados na nuvem. Boa sorte!</p>
+                <p style="margin-bottom:24px; color:var(--text-muted)">Escolha o foco do seu teste. Serão sorteadas até 10 questões.</p>
+                
+                <div style="margin-bottom: 24px;">
+                    <label style="display:block; margin-bottom:8px; font-weight:600;">Filtro de Questões:</label>
+                    <select id="quiz-filter" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--nav-border); background: var(--bg); color: var(--text-main); font-family: 'Inter', sans-serif;">
+                        <option value="unanswered">Priorizar Não Respondidas</option>
+                        <option value="wrong">Revisar Erradas</option>
+                        <option value="all">Todas as Questões</option>
+                    </select>
+                </div>
+
                 <button class="btn-primary" onclick="startQuiz()">
                     <i data-lucide="play"></i> Iniciar Teste
                 </button>
@@ -246,14 +394,38 @@ function renderQuizSetup() {
     contentArea.innerHTML = html;
 }
 
-function startQuiz() {
+window.startQuiz = function() {
     if (firebaseQuestions.length === 0) {
         alert("Nenhuma questão no Firebase! Acesse o painel Admin para sincronizar.");
         return;
     }
     
+    const filterSelect = document.getElementById('quiz-filter');
+    const filterType = filterSelect ? filterSelect.value : 'all';
+
+    let pool = [];
+
+    if (filterType === 'unanswered') {
+        pool = firebaseQuestions.filter(q => !userProgress.answeredQuestions[q.id]);
+        if (pool.length === 0) {
+            alert("Você já respondeu todas as questões! Buscando do banco completo...");
+            pool = [...firebaseQuestions];
+        }
+    } else if (filterType === 'wrong') {
+        pool = firebaseQuestions.filter(q => {
+            const ans = userProgress.answeredQuestions[q.id];
+            return ans && ans.correct === false;
+        });
+        if (pool.length === 0) {
+            alert("Você não tem questões erradas registradas! Buscando do banco completo...");
+            pool = [...firebaseQuestions];
+        }
+    } else {
+        pool = [...firebaseQuestions];
+    }
+    
     // Embaralha e pega as primeiras 10
-    const shuffled = [...firebaseQuestions].sort(() => 0.5 - Math.random());
+    const shuffled = pool.sort(() => 0.5 - Math.random());
     quizQuestions = shuffled.slice(0, 10);
     
     currentQuestionIndex = 0;
@@ -301,16 +473,16 @@ function renderQuestion() {
     lucide.createIcons();
 }
 
-window.handleAnswer = function(selectedIndex, correctIndex) {
+window.handleAnswer = async function(selectedIndex, correctIndex) {
     const container = document.getElementById('options-container');
     const buttons = container.querySelectorAll('.option-btn');
     const explanation = document.getElementById('explanation-box');
+    const q = quizQuestions[currentQuestionIndex];
 
-    // Desabilita botões
     buttons.forEach(btn => btn.style.pointerEvents = 'none');
 
-    // Marca o clicado e o correto
-    if (selectedIndex === correctIndex) {
+    const isCorrect = (selectedIndex === correctIndex);
+    if (isCorrect) {
         buttons[selectedIndex].classList.add('correct');
         score++;
     } else {
@@ -318,7 +490,30 @@ window.handleAnswer = function(selectedIndex, correctIndex) {
         buttons[correctIndex].classList.add('correct');
     }
 
-    // Mostra explicação
+    // Atualiza Progress das Questões
+    let qRecord = userProgress.answeredQuestions[q.id];
+    if (!qRecord) {
+        qRecord = {
+            answered: true,
+            attempts: 0
+        };
+    }
+    qRecord.correct = isCorrect;
+    qRecord.selectedAnswerIndex = selectedIndex;
+    qRecord.correctAnswerIndex = correctIndex;
+    qRecord.attempts += 1;
+    qRecord.answeredAt = new Date().toISOString();
+
+    userProgress.answeredQuestions[q.id] = qRecord;
+
+    try {
+        await window.db.collection('user_progress').doc(MY_USER_ID).update({
+            [`answeredQuestions.${q.id}`]: qRecord
+        });
+    } catch (e) {
+        console.error("Erro ao salvar progresso da questão:", e);
+    }
+
     explanation.style.display = 'block';
 };
 
